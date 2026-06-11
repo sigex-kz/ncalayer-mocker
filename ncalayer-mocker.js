@@ -20,9 +20,9 @@ const debugLogMessagesHttpSettings = util.debug('messages-http-settings');
 function startNCALayerServer() {
   if (noTLS) {
     baseServer = http.createServer({}, (req, res) => {
-        res.statusCode = 500;
-        res.end();
-      });
+      res.statusCode = 500;
+      res.end();
+    });
   } else {
     baseServer = https.createServer(
       {
