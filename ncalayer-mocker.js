@@ -19,12 +19,21 @@ const debugLogMessagesHttpSettings = util.debug('messages-http-settings');
 
 function startNCALayerServer() {
   if (noTLS) {
-    baseServer = http.createServer();
+    baseServer = http.createServer({}, (req, res) => {
+        res.statusCode = 500;
+        res.end();
+      });
   } else {
-    baseServer = https.createServer({
-      cert: readFileSync(path.join(__dirname, 'tls/certificate.pem')),
-      key: readFileSync(path.join(__dirname, 'tls/privateKey.pem')),
-    });
+    baseServer = https.createServer(
+      {
+        cert: readFileSync(path.join(__dirname, 'tls/certificate.pem')),
+        key: readFileSync(path.join(__dirname, 'tls/privateKey.pem')),
+      },
+      (req, res) => {
+        res.statusCode = 500;
+        res.end();
+      },
+    );
   }
 
   wss = new WebSocketServer({ server: baseServer });
